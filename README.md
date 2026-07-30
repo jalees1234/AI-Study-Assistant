@@ -56,17 +56,23 @@ If your branch is not `main`, replace `git push` with `git push origin <branch-n
 1. Go to vercel.com and sign in with GitHub.
 2. Import your repository.
 3. Set the project root to `/`.
-4. Use this build command:
-   - `npm run build`
-5. Use this output directory:
-   - `build`
+4. Vercel should detect `vercel.json` and configure two services:
+   - `frontend` at the repo root (`.`)
+   - `backend` in the `backend` folder
+5. No additional build command is needed in the Vercel UI because `vercel.json` defines the services.
 6. Add environment variables in Vercel only if your app requires them.
 
 ### Notes
 
-- `vercel.json` is included so Vercel builds the React app as a static site.
-- `.vercelignore` excludes `backend/`, `venv/`, `node_modules/`, and local env files from deployment.
-- The current repo deploys the frontend only; the `backend/` folder is not configured as a Vercel Python API.
+- `vercel.json` now defines both frontend and backend services.
+- The frontend uses Create React App and builds into `build`.
+- The backend service uses the `backend` folder and `backend/requirements.txt`.
+- Vercel rewrites `/api/*` requests to the backend service and all other routes to the frontend.
+
+### If Vercel still asks which folder to deploy
+
+- Choose the repo root (`/`) and let `vercel.json` decide the services.
+- If you only want to deploy the frontend for now, you can choose the root and ignore the backend service, but this will disable API routing.
 
 ### `npm run eject`
 
