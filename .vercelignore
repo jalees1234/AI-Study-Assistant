@@ -1,7 +1,6 @@
-# Ignore local and backend directories
+# Ignore local directories
 node_modules
 venv
-backend
 .DS_Store
 .env
 .env.local
