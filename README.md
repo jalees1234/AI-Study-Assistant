@@ -29,6 +29,45 @@ Your app is ready to be deployed!
 
 See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
+## Deployment
+
+### Run locally
+
+1. Install dependencies:
+   - `npm install`
+2. Start the React app locally:
+   - `npm start`
+3. Open `http://localhost:3000` in your browser.
+
+### Push updates to GitHub
+
+From the project root:
+
+```bash
+git add .
+git commit -m "Prepare site for Vercel deployment"
+git push
+```
+
+If your branch is not `main`, replace `git push` with `git push origin <branch-name>`.
+
+### Vercel deployment setup
+
+1. Go to vercel.com and sign in with GitHub.
+2. Import your repository.
+3. Set the project root to `/`.
+4. Use this build command:
+   - `npm run build`
+5. Use this output directory:
+   - `build`
+6. Add environment variables in Vercel only if your app requires them.
+
+### Notes
+
+- `vercel.json` is included so Vercel builds the React app as a static site.
+- `.vercelignore` excludes `backend/`, `venv/`, `node_modules/`, and local env files from deployment.
+- The current repo deploys the frontend only; the `backend/` folder is not configured as a Vercel Python API.
+
 ### `npm run eject`
 
 **Note: this is a one-way operation. Once you `eject`, you can't go back!**
